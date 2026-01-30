@@ -1,0 +1,30 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Nouvelle table pour les utilisateurs
+model User {
+  id        Int      @id @default(autoincrement())
+  nom       String
+  phone     String   @unique
+  password  String
+  role      String   // "CLIENT" ou "COMMERCANT"
+  createdAt DateTime @default(now())
+}
+
+model Panier {
+  id           Int      @id @default(autoincrement())
+  nom          String
+  description  String
+  prixOriginal Float
+  prixReduit   Float
+  heureRetrait String
+  adresse      String
+  disponible   Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
